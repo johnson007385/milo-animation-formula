@@ -15,10 +15,18 @@ SCENES: 1 Rainy street — Milo shelters under an awning, wide, blue-grey. 2 All
 PIPELINE: Midjourney v6 keyframes, --ar 16:9 --seed 42 (one seed) --style raw; Runway Gen-4 img2video, 24 fps, 5 s, camera-lock; Topaz 4K; DaVinci grade teal shadows/amber highlights; -14 LUFS. QC: every frame vs CHAR LOCK ref; drift = regenerate."""
 
 
+def validate(text: str) -> str:
+    """Check the entry text before writing it out."""
+    assert 1 <= len(text) <= 1000, f"entry must be 1-1000 chars, got {len(text)}"
+    assert text.strip(), "entry must not be blank"
+    return text
+
+
 def main() -> None:
+    text = validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(text)
 
 
 if __name__ == "__main__":
